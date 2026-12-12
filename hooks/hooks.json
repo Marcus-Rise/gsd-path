@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "set -e; root=$(git rev-parse --show-toplevel); cd \"$root\"; python3 -B .gsd-path/status_runtime.py --repo \"$root\" --runtime-path >/dev/null 2>&1 || gsd-path --runtime-restore --project \"$root\" --source-root \"${HARNESS_ENV_ROOT:?Launch Codex through Harness}/node_modules/@opengsd/gsd-path\" >/dev/null; gsd-path --hooks-init --codex --project \"$root\" >/dev/null",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.gsd-path/guard_hook.py\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"$root = git rev-parse --show-toplevel; & python3 (Join-Path $root '.gsd-path\\guard_hook.py')\""
+          }
+        ]
+      }
+    ]
+  }
+}

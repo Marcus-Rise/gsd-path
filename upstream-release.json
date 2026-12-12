@@ -1,0 +1,7 @@
+{
+  "package": "@opengsd/gsd-path",
+  "version": "1.7.1",
+  "integrity": "sha512-FX9MaesP/7t0GloLFMda5bHqY8XAJWrex3JBk9gsezy1PlxJ4cFWB+/hxGxwy3Zv+fhFOP5AX9Bur7uIv1i+CQ==",
+  "releaseTag": "v1.7.1",
+  "releaseCommit": "e0ec74b5ea30b6c8e6d4106db377dbf23e05c3d9"
+}

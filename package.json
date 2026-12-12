@@ -1,0 +1,9 @@
+{
+  "name": "@marcus-rise/gsd-path",
+  "private": true,
+  "version": "1.7.1",
+  "license": "MIT",
+  "dependencies": {
+    "@opengsd/gsd-path": "1.7.1"
+  }
+}
